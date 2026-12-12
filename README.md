@@ -42,14 +42,7 @@ ctest --test-dir build --output-on-failure
 cd packaging/arch && makepkg -si
 ```
 
-**Windows** (portable folder in `dist\EntroTransfer`, plus an installer when Inno Setup 6 is installed). Run in a Developer PowerShell, with your Qt kit path:
-
-```powershell
-.\packaging\windows\build.ps1 -QtDir C:\Qt\6.8.0\msvc2022_64
-```
-
-On Windows the app needs `rsync.exe` and `ssh.exe` on `PATH` (for example from
-MSYS2 or cwRsync; Windows ships OpenSSH but not rsync).
+**Windows**: see [packaging/windows/README.md](packaging/windows/README.md) for the native build, the installer, cross-compiling from Arch, and what the app needs at runtime.
 
 ## Notes
 
