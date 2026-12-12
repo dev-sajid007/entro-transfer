@@ -1,0 +1,104 @@
+# Builds EntroTransfer for Windows on GitHub's own Windows machines.
+#
+#   - Push a tag like v0.1.0  -> builds and publishes a GitHub Release with
+#                                the portable zip and the installer attached.
+#   - "Run workflow" button   -> builds only; download the files from the run's
+#                                Artifacts section (useful for trying a build).
+#
+# The tag must match the version in CMakeLists.txt (project(... VERSION x.y.z)).
+name: Windows release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to create the release
+
+env:
+  QT_VERSION: "6.8.3"
+  MINGW_TOOL: tools_mingw1310      # the MinGW that Qt 6.8 for Windows is built with
+  MINGW_DIR: mingw1310_64
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: version
+        shell: pwsh
+        run: |
+          $match = Select-String -Path CMakeLists.txt -Pattern 'project\(EntroTransfer VERSION ([0-9.]+)'
+          if (-not $match) { throw "Version not found in CMakeLists.txt" }
+          $version = $match.Matches[0].Groups[1].Value
+          "version=$version" >> $env:GITHUB_OUTPUT
+          if ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match CMakeLists.txt version $version (expected v$version)."
+          }
+
+      - name: Install Qt (MinGW kit and compiler)
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: windows
+          target: desktop
+          arch: win64_mingw
+          tools: ${{ env.MINGW_TOOL }}
+          cache: true
+
+      - name: Put Qt's MinGW and Inno Setup on PATH
+        shell: pwsh
+        run: |
+          $mingw = Join-Path $env:IQTA_TOOLS "$env:MINGW_DIR\bin"
+          if (-not (Test-Path "$mingw\g++.exe")) { throw "MinGW compiler not found in $mingw" }
+          $mingw >> $env:GITHUB_PATH
+          $inno = "C:\Program Files (x86)\Inno Setup 6"
+          if (Test-Path "$inno\ISCC.exe") { $inno >> $env:GITHUB_PATH } else { Write-Warning "Inno Setup not found: no installer will be built." }
+
+      - name: Show tool versions
+        shell: pwsh
+        run: |
+          g++ --version | Select-Object -First 1
+          cmake --version | Select-Object -First 1
+          ninja --version
+          Write-Host "Qt: $env:QT_ROOT_DIR"
+
+      - name: Build and package
+        shell: pwsh
+        run: .\packaging\windows\build.ps1 -QtDir $env:QT_ROOT_DIR
+
+      - name: Check the bundle starts
+        shell: pwsh
+        timeout-minutes: 2
+        env:
+          # A GUI app would otherwise show --version in a message box and wait for a click.
+          QT_COMMAND_LINE_PARSER_NO_GUI_MESSAGE_BOXES: "1"
+        run: |
+          # --version exits immediately; a missing DLL makes it fail with a non-zero code.
+          $p = Start-Process -FilePath dist\EntroTransfer\EntroTransfer.exe -ArgumentList "--version" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "EntroTransfer.exe --version exited with code $($p.ExitCode)" }
+
+      - name: Create portable zip
+        shell: pwsh
+        run: Compress-Archive -Path dist\EntroTransfer -DestinationPath "dist\EntroTransfer-${{ steps.version.outputs.version }}-windows-x64.zip"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: EntroTransfer-${{ steps.version.outputs.version }}-windows
+          path: |
+            dist/*.zip
+            dist/*-Setup.exe
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = Get-ChildItem dist -File | Where-Object { $_.Name -like "*.zip" -or $_.Name -like "*-Setup.exe" } | ForEach-Object { $_.FullName }
+          gh release create $env:GITHUB_REF_NAME $files --title "EntroTransfer ${{ steps.version.outputs.version }}" --generate-notes

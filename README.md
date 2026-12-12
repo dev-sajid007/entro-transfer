@@ -42,6 +42,13 @@ Builds and installs a pacman package from this checkout:
 cd packaging/arch && makepkg -si
 ```
 
+## Windows download
+
+Tagged versions are built by GitHub Actions and published on the repository's
+**Releases** page as a portable zip and an installer. See
+[packaging/windows/README.md](packaging/windows/README.md#release-from-github)
+for how to publish one.
+
 ## Build on Windows
 
 Result: `dist\EntroTransfer\EntroTransfer.exe` with all DLLs (portable folder),

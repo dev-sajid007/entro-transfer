@@ -1,11 +1,12 @@
 # Building EntroTransfer for Windows
 
-There are two ways to get a Windows build:
+There are three ways to get a Windows build:
 
 | Method | Where it runs | Result |
 | --- | --- | --- |
+| [Release from GitHub](#release-from-github) | GitHub Actions | Portable zip and installer on the Releases page |
 | [A. Native build](#a-native-build-on-windows) | A Windows 10/11 PC | Portable folder, and an installer if Inno Setup is installed |
-| [B. Cross-compile](#b-cross-compile-from-arch-linux) | Arch Linux | Portable `.zip` |
+| [B. Cross-compile](#b-cross-compile-from-arch-linux) | Arch Linux | Portable `.zip` (does not link yet) |
 
 > **Status (2026-12-12):** no working Windows build exists yet.
 >
@@ -15,6 +16,36 @@ There are two ways to get a Windows build:
 
 The result is a 64-bit application. It needs Windows 10 (1809) or later, which
 is what Qt 6 supports.
+
+---
+
+## Release from GitHub
+
+`.github/workflows/release.yml` builds on a GitHub-hosted Windows machine with
+Qt's MinGW kit, bundles the DLLs and builds the installer.
+
+**Try a build without releasing:** on GitHub open *Actions → Windows release →
+Run workflow*. When it finishes, download the files from the run's *Artifacts*.
+
+**Publish a release:** make sure the version in `CMakeLists.txt`
+(`project(EntroTransfer VERSION x.y.z ...)`) is the one you want, then push a
+matching tag:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The workflow creates the release `v0.1.0` and attaches
+`EntroTransfer-0.1.0-windows-x64.zip` and `EntroTransfer-0.1.0-Setup.exe`.
+It fails early if the tag and the CMake version differ. To change the version,
+also update `AppVersion` in `installer.iss` and the numbers in `entrotransfer.rc`.
+
+Notes:
+
+- The executable is not code-signed, so Windows SmartScreen shows an
+  "unknown publisher" warning on first run.
+- Pushing changes to the workflow file needs a token with the `workflow` scope.
 
 ---
 
