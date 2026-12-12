@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=EntroTransfer
+GenericName=File Transfer
+Comment=Secure file transfer over SSH, by Entrogic
+Exec=entrotransfer
+Icon=entrotransfer
+Terminal=false
+Categories=Network;FileTransfer;Qt;
+Keywords=ssh;sftp;rsync;upload;vps;
+StartupWMClass=entrotransfer

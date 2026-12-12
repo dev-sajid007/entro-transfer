@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Entrogic symbol only, for light backgrounds. Transparent. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="356.5 314.25 310 310" width="310" height="310">
+  <g fill="#080808">
+    <path fill-rule="evenodd" d="M474.5 373.5 L565.5 531.5 H430.5 L413.5 566.5 H366.5 Z M475 448.5 L447.5 500.5 H502.5 Z"/>
+    <path d="M549.5 373.5 L524 410.5 L594 535.5 H522.5 L568 620.5 H616.5 L587.5 566.5 H656.5 Z"/>
+    <path d="M492.5 535.5 H516.5 L532.5 566.5 H466 Z"/>
+  </g>
+  <path fill="#E31B23" d="M512 318 L541.5 354.5 L512 391 L482.5 354.5 Z"/>
+</svg>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Entrogic logo, for light backgrounds. Redrawn from the official raster reference; geometry preserved. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="271 298 482 432" width="482" height="432">
+  <g fill="#080808" stroke="#080808">
+    <g stroke="none">
+    <path fill-rule="evenodd" d="M474.5 373.5 L565.5 531.5 H430.5 L413.5 566.5 H366.5 Z M475 448.5 L447.5 500.5 H502.5 Z"/>
+    <path d="M549.5 373.5 L524 410.5 L594 535.5 H522.5 L568 620.5 H616.5 L587.5 566.5 H656.5 Z"/>
+    <path d="M492.5 535.5 H516.5 L532.5 566.5 H466 Z"/>
+    </g>
+    <g>
+    <path stroke="none" d="M291 654.5 H331.5 V664 H301 V677.5 H327.5 V687 H301 V700 H332.5 V709.5 H291 Z"/>
+    <path stroke="none" d="M347 654.5 H359.5 L386 693.5 V654.5 H396 V709.5 H383.5 L357 670.5 V709.5 H347 Z"/>
+    <path stroke="none" d="M407 654.5 H453.5 V664 H435.5 V709.5 H425 V664 H407 Z"/>
+    <path stroke="none" d="M465 654.5 H475 V709.5 H465 Z M490.5 692 H502 L512 709.5 H500.5 Z"/>
+    <path fill="none" stroke-width="9.75" d="M470 659.4 H491.5 A14.3 14.3 0 0 1 491.5 688 H470"/>
+    <ellipse fill="none" stroke-width="10" cx="551.25" cy="682" rx="24.25" ry="22.6"/>
+    <path fill="none" stroke-width="10" stroke-linejoin="round" d="M637.6 665.4 A24.25 22.6 0 1 0 637.5 698.2 V682"/>
+    <path stroke="none" d="M658 654.5 H668.5 V709.5 H658 Z"/>
+    <path fill="none" stroke-width="10" d="M729.6 666.2 A24.25 22.6 0 1 0 729.6 697.8"/>
+    </g>
+  </g>
+  <path fill="#E31B23" d="M512 318 L541.5 354.5 L512 391 L482.5 354.5 Z"/>
+</svg>

@@ -1,0 +1,13 @@
+/* EntroTransfer light theme overrides.
+ * Loaded after base.qss. Only rules that differ from the dark theme belong here;
+ * values must still be token placeholders.
+ */
+
+/* On white, the sidebar needs a hairline to separate it from the content. */
+QFrame#Sidebar { border-right: {{size.border}} solid {{color.border}}; }
+
+/* Cards sit on a white page: keep them white and rely on the border. */
+QFrame[card="true"] { background-color: {{color.elevated}}; }
+
+/* Inputs on gray surfaces stay white for a clear affordance. */
+QLineEdit:disabled, QSpinBox:disabled, QComboBox:disabled { border-color: {{color.border}}; }

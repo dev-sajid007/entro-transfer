@@ -1,0 +1,24 @@
+# Maintainer: Entrogic
+# Builds EntroTransfer from this checkout:  cd packaging/arch && makepkg -si
+pkgname=entrotransfer
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Secure file transfer over SSH, by Entrogic"
+arch=('x86_64' 'aarch64')
+url="https://entrogic.com"
+license=('custom')
+depends=('qt6-base' 'qt6-svg' 'rsync' 'openssh')
+makedepends=('cmake' 'ninja')
+optdepends=('inter-font: preferred interface typeface')
+
+build() {
+    cmake -S "$startdir/../.." -B "$srcdir/build" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DENTROTRANSFER_BUILD_TESTS=OFF
+    cmake --build "$srcdir/build"
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}

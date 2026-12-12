@@ -1,0 +1,13 @@
+/* EntroTransfer dark theme overrides (default theme).
+ * Loaded after base.qss. Only rules that differ from the light theme belong here;
+ * values must still be token placeholders.
+ */
+
+/* Primary Black sidebar is separated from the content by tone alone. */
+QFrame#Sidebar { border-right: none; }
+
+/* Elevated popups read as raised through a stronger outline instead of a shadow. */
+QMenu, QComboBox QAbstractItemView { border-color: {{color.borderStrong}}; }
+
+/* Alternate rows stay flat on dark surfaces to keep the monochrome look. */
+QTreeView, QTableView, QListView { alternate-background-color: {{color.bg}}; }
